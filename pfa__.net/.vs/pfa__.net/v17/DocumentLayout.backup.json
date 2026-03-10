@@ -1,0 +1,457 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\services\\speechservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:services\\speechservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\repositories\\conditionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:repositories\\conditionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\pfa__.net.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:pfa__.net.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\controllers\\voicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:controllers\\voicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\mapper\\piecemapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:mapper\\piecemapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\dto\\equipementreaddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:dto\\equipementreaddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\dto\\addequipementdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:dto\\addequipementdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\controllers\\piececontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:controllers\\piececontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\mapper\\equipementmapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:mapper\\equipementmapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\controllers\\equipementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:controllers\\equipementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\repositories\\equipementrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:repositories\\equipementrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\repositories\\piecerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:repositories\\piecerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\repositories\\iequipementrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:repositories\\iequipementrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\dto\\piecereaddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:dto\\piecereaddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\models\\equipement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:models\\equipement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\models\\equipementtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:models\\equipementtype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\dto\\addpiecedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:dto\\addpiecedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\models\\piecetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:models\\piecetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\enums\\piecetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:enums\\piecetype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\models\\piece.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:models\\piece.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\helpers\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:helpers\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\repositories\\ipiecerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:repositories\\ipiecerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|c:\\users\\niama\\desktop\\pfa_repo\\pfa__.net\\pfa__.net.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F496307C-D860-5F55-8331-EEDB7DBF5F46}|pfa__.net.csproj|solutionrelative:pfa__.net.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "pfa__.net",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\pfa__.net.csproj",
+              "RelativeDocumentMoniker": "pfa__.net.csproj",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\pfa__.net.csproj",
+              "RelativeToolTip": "pfa__.net.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-08T23:42:41.802Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "VoiceController.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Controllers\\VoiceController.cs",
+              "RelativeDocumentMoniker": "Controllers\\VoiceController.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Controllers\\VoiceController.cs",
+              "RelativeToolTip": "Controllers\\VoiceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T22:45:17.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SpeechService.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Services\\SpeechService.cs",
+              "RelativeDocumentMoniker": "Services\\SpeechService.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Services\\SpeechService.cs",
+              "RelativeToolTip": "Services\\SpeechService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T21:28:21.792Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PieceMapper.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Mapper\\PieceMapper.cs",
+              "RelativeDocumentMoniker": "Mapper\\PieceMapper.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Mapper\\PieceMapper.cs",
+              "RelativeToolTip": "Mapper\\PieceMapper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:58:07.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EquipementReadDto.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\DTO\\EquipementReadDto.cs",
+              "RelativeDocumentMoniker": "DTO\\EquipementReadDto.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\DTO\\EquipementReadDto.cs",
+              "RelativeToolTip": "DTO\\EquipementReadDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T23:10:14.038Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AddEquipementDto.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\DTO\\AddEquipementDto.cs",
+              "RelativeDocumentMoniker": "DTO\\AddEquipementDto.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\DTO\\AddEquipementDto.cs",
+              "RelativeToolTip": "DTO\\AddEquipementDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T11:10:10.094Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PieceController.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Controllers\\PieceController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PieceController.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Controllers\\PieceController.cs",
+              "RelativeToolTip": "Controllers\\PieceController.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAEwAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T11:00:13.271Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\appsettings.json*",
+              "RelativeToolTip": "appsettings.json*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-24T09:44:01.421Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ConditionRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\ConditionRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\ConditionRepository.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\ConditionRepository.cs",
+              "RelativeToolTip": "Repositories\\ConditionRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T23:49:50.449Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "EquipementMapper.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Mapper\\EquipementMapper.cs",
+              "RelativeDocumentMoniker": "Mapper\\EquipementMapper.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Mapper\\EquipementMapper.cs",
+              "RelativeToolTip": "Mapper\\EquipementMapper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T11:33:13.182Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "EquipementController.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Controllers\\EquipementController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EquipementController.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Controllers\\EquipementController.cs",
+              "RelativeToolTip": "Controllers\\EquipementController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T23:51:34.168Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "EquipementRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\EquipementRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\EquipementRepository.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\EquipementRepository.cs",
+              "RelativeToolTip": "Repositories\\EquipementRepository.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwBMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T23:55:26.056Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T09:31:26.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PieceRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\PieceRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\PieceRepository.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\PieceRepository.cs",
+              "RelativeToolTip": "Repositories\\PieceRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T21:08:51.586Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAwwAwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T11:34:47.051Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IEquipementRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\IEquipementRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\IEquipementRepository.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\IEquipementRepository.cs",
+              "RelativeToolTip": "Repositories\\IEquipementRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T21:26:02.055Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PieceReadDto.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\DTO\\PieceReadDto.cs",
+              "RelativeDocumentMoniker": "DTO\\PieceReadDto.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\DTO\\PieceReadDto.cs",
+              "RelativeToolTip": "DTO\\PieceReadDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:59:04.051Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Equipement.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Models\\Equipement.cs",
+              "RelativeDocumentMoniker": "Models\\Equipement.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Models\\Equipement.cs",
+              "RelativeToolTip": "Models\\Equipement.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAIwBUAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T11:37:43.123Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "EquipementType.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Models\\EquipementType.cs",
+              "RelativeDocumentMoniker": "Models\\EquipementType.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Models\\EquipementType.cs",
+              "RelativeToolTip": "Models\\EquipementType.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T20:49:00.449Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AddPieceDto.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\DTO\\AddPieceDto.cs",
+              "RelativeDocumentMoniker": "DTO\\AddPieceDto.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\DTO\\AddPieceDto.cs",
+              "RelativeToolTip": "DTO\\AddPieceDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:57:33.246Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "PieceType.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Models\\PieceType.cs",
+              "RelativeDocumentMoniker": "Models\\PieceType.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Models\\PieceType.cs",
+              "RelativeToolTip": "Models\\PieceType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAkwAoAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T11:26:10.271Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "PieceType.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Enums\\PieceType.cs",
+              "RelativeDocumentMoniker": "Enums\\PieceType.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Enums\\PieceType.cs",
+              "RelativeToolTip": "Enums\\PieceType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:54:42.57Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Piece.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Models\\Piece.cs",
+              "RelativeDocumentMoniker": "Models\\Piece.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Models\\Piece.cs",
+              "RelativeToolTip": "Models\\Piece.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwBQAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T10:55:54.278Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "JwtHelper.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Helpers\\JwtHelper.cs",
+              "RelativeDocumentMoniker": "Helpers\\JwtHelper.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Helpers\\JwtHelper.cs",
+              "RelativeToolTip": "Helpers\\JwtHelper.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAwB8AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T22:34:54.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "IPieceRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\IPieceRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\IPieceRepository.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Repositories\\IPieceRepository.cs",
+              "RelativeToolTip": "Repositories\\IPieceRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T11:33:59.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AppDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Migrations\\AppDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Migrations\\AppDbContextModelSnapshot.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAUwBkAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T22:40:59.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "pfa__.net.csproj",
+              "DocumentMoniker": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\pfa__.net.csproj",
+              "RelativeDocumentMoniker": "pfa__.net.csproj",
+              "ToolTip": "C:\\Users\\Niama\\Desktop\\pfa_repo\\pfa__.net\\pfa__.net.csproj",
+              "RelativeToolTip": "pfa__.net.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-02-24T09:53:19.824Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

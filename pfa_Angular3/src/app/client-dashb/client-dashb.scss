@@ -1,0 +1,398 @@
+/* ============================= */
+/* GLOBAL */
+/* ============================= */
+
+:host {
+  display: block;
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 30px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ============================= */
+/* GRID */
+/* ============================= */
+
+.pieces-container {
+  max-width: 1400px; /* avant 1200px */
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px; /* avant 20px */
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pieces-container { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .pieces-container { grid-template-columns: 1fr; }
+}
+
+/* ============================= */
+/* CARD */
+/* ============================= */
+
+.piece-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  overflow: visible;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.piece-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.11);
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.piece-header {
+  background: linear-gradient(135deg, #9BB6D0 0%, #5F7896 100%);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  border-radius: 20px 20px 0 0;
+}
+
+.piece-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ============================= */
+/* MENU BTN */
+/* ============================= */
+
+.piece-actions {
+  position: relative;
+}
+
+.menu-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.18);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  line-height: 1;
+}
+
+.menu-btn:hover {
+  background: rgba(255,255,255,0.32);
+}
+
+/* ============================= */
+/* DROPDOWN MODERNE */
+/* ============================= */
+
+.menu-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+  overflow: hidden;
+  z-index: 100;
+  min-width: 200px;
+  animation: dropIn 0.18s cubic-bezier(.34,1.56,.64,1);
+  border: 1px solid #f0f0f0;
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.menu-dropdown button {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
+}
+
+.menu-dropdown button:not(:last-child) {
+  border-bottom: 1px solid #f5f7fa;
+}
+
+.menu-dropdown button:first-child:hover {
+  background: #f0fdf4;
+  color: #16a34a;
+  padding-left: 22px;
+}
+
+.menu-dropdown button:nth-child(2):hover {
+  background: #eff6ff;
+  color: #2563eb;
+  padding-left: 22px;
+}
+
+.menu-dropdown button.btn-delete {
+  color: #ef4444;
+}
+
+.menu-dropdown button.btn-delete:hover {
+  background: #fff1f2;
+  color: #dc2626;
+  padding-left: 22px;
+}
+
+/* ============================= */
+/* EQUIPEMENTS LIST — tout blanc */
+/* ============================= */
+
+.equipements-list {
+  list-style: none;
+  padding: 14px 16px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: white;
+  border-radius: 0 0 20px 20px;
+}
+
+.equipements-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-radius: 14px;
+
+  padding: 14px 20px;   /* plus d'espace interne horizontal */
+  width: 100%;          /* prend toute la largeur de la carte */
+
+  border: 1.5px solid #edf0f5;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.equipements-list li:hover {
+  border-color: #c7d9f0;
+  box-shadow: 0 2px 12px rgba(107,134,166,0.1);
+}
+
+.equipements-list span {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+
+  flex: 1;              /* prend plus d’espace horizontal */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================= */
+/* EQUIP ACTIONS */
+/* ============================= */
+
+.equip-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.config-btn,
+.delete-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.config-btn:hover {
+  background: #dbeafe;
+  transform: scale(1.1);
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  transform: scale(1.1);
+}
+
+/* ============================= */
+/* SWITCH */
+/* ============================= */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 27px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 21px;
+  width: 21px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.switch input:checked + .slider {
+  background-color: #3b82f6;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(21px);
+}
+
+/* ============================= */
+/* SNAPCHAT AUDIO EFFECT */
+/* ============================= */
+
+.voice-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  transition: transform 0.2s;
+}
+
+.voice-btn:hover {
+  transform: scale(1.1);
+}
+
+/* cercles audio */
+
+.mic-circle {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  opacity: 0;
+}
+
+.voice-btn.recording .mic-circle {
+  animation: snapAudio 1.6s infinite;
+}
+
+.voice-btn.recording .mic-circle.delay {
+  animation-delay: 0.8s;
+}
+
+/* animation */
+
+@keyframes snapAudio {
+
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+
+}
+/* ============================= */
+/* VOICE WAVE EFFECT */
+/* ============================= */
+
+.voice-btn {
+  position: relative;
+  overflow: visible;
+}
+
+.voice-wave {
+  position: absolute;
+  bottom: -12px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+}
+
+.voice-wave span {
+  width: 3px;
+  height: 6px;
+  background: #ef4444;
+  border-radius: 3px;
+  animation: wave 1s infinite ease-in-out;
+}
+
+/* délais pour chaque barre */
+
+.voice-wave span:nth-child(2) { animation-delay: 0.1s; }
+.voice-wave span:nth-child(3) { animation-delay: 0.2s; }
+.voice-wave span:nth-child(4) { animation-delay: 0.3s; }
+.voice-wave span:nth-child(5) { animation-delay: 0.4s; }
+
+.voice-btn.recording .voice-wave {
+  opacity: 1;
+}
+
+/* animation */
+
+@keyframes wave {
+
+  0% { height: 6px; }
+
+  50% { height: 16px; }
+
+  100% { height: 6px; }
+
+}
