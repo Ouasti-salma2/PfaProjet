@@ -17,15 +17,24 @@ public class Abonnement {
     private Long id;
 
     private Long userId;
-    private String type;
+    private String stripeSubscriptionId;
+    private String stripePriceId;
+
+
+    @Column(unique = true, nullable = false)
+    private String email;
 
     @Column(name = "date_debut")
     private LocalDate dateDebut;
 
     @Column(name = "date_fin")
-    private LocalDate dateFin;// vient de Symfony
-    private String statut; // ACTIF / EXPIRE
+    private LocalDate dateFin;
+    private String statut;
+
 
     @OneToMany(mappedBy = "abonnement")
     private List<Paiement> paiements;
+
+    public void setStripeCustomerId(String stripeCustomerId) {
+    }
 }

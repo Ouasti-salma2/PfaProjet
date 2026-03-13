@@ -1,0 +1,15 @@
+<h2>Abonnement</h2>
+
+<form [formGroup]="abonnementForm" (ngSubmit)="creerAbonnement()">
+
+  <label>Email</label>
+  <input type="email" formControlName="email" placeholder="Votre email">
+
+  <label>Carte bancaire</label>
+  <div id="card-element"></div>
+
+  <button type="submit">
+    Créer Abonnement
+  </button>
+
+</form>

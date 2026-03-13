@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { AdminComponent } from './theme/layout/admin/admin.component';
 import { GuestComponent } from './theme/layout/guest/guest.component';
+import { PaiementComponent } from './components/paiement/paiement';
+import { AbonnementComponent } from './components/paiement/abonnement/abonnement';
 
 export const routes: Routes = [
   {
@@ -92,5 +94,12 @@ export const routes: Routes = [
             .then(c => c.AuthSignupComponent)
       }
     ]
-  }
+  },
+
+ //=======  Paiement =================
+ { path: 'paiement', component: PaiementComponent },
+ { path: '', redirectTo: 'paiement', pathMatch: 'full' } ,
+ // ====== abonnoment =================
+  { path: 'abonnement', component: AbonnementComponent },
+ { path: '', redirectTo: 'abonnement', pathMatch: 'full' }
 ];
