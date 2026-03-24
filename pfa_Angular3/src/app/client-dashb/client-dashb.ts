@@ -3,9 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PieceService, PieceType } from '../services/piece';
 import { Router } from '@angular/router';
-import RecordRTC ,{ StereoAudioRecorder }from 'recordrtc';
-import { VoiceService } from '../services/voice'; 
-
+import { ConditionService } from '../services/condition.service';
 
 @Component({
   selector: 'app-client-dashb',
@@ -18,67 +16,108 @@ export class ClientDashb {
 
   pieces: any[] = [];
   pieceTypes: PieceType[] = [];
-  recorder: any;
-  stream: any;
-  currentEquip: any;
+  private refreshTimer: any;
 
   constructor(
     private pieceService: PieceService,
     private router: Router,
     private cd: ChangeDetectorRef,
-      private voiceService: VoiceService, // 🔹 ajouté
+    private conditionService: ConditionService
   ) {}
 
   ngOnInit() {
-    // charger types puis pièces (pour avoir icon)
     this.loadPieceTypes();
+
+    // ✅ Rafraîchir toutes les minutes (synchronisé avec Hangfire)
+    this.refreshTimer = setInterval(() => {
+      this.loadEtatsEquipements().then(() => {
+        this.cd.detectChanges();
+      });
+    }, 60000);
+  }
+
+  ngOnDestroy() {
+    if (this.refreshTimer) clearInterval(this.refreshTimer);
   }
 
   loadPieceTypes() {
     this.pieceService.getPieceTypes().subscribe({
       next: (types) => {
         this.pieceTypes = types || [];
-        this.loadPieces(); // une fois types chargés, charger pièces
-      },
-      error: (err) => {
-        console.error('Erreur getPieceTypes:', err);
-        // même si ça échoue, on tente de charger les pièces
         this.loadPieces();
-      }
+      },
+      error: () => this.loadPieces()
     });
   }
 
   loadPieces() {
     this.pieceService.getPieces().subscribe({
-      next: (data: any[]) => {
-        // ajoute showMenu + icon selon typeId/type_id
+      next: async (data: any[]) => {
         this.pieces = (data || []).map(p => {
           const typeId = p.typeId ?? p.type_id ?? p.typeID ?? p.type_Id;
-
           const foundType = this.pieceTypes.find(t => t.id_type === typeId);
-
           return {
             ...p,
             showMenu: false,
-            // normaliser l'id si backend renvoie id_piece / id_Piece / Id_Piece
             id: p.id ?? p.id_piece ?? p.id_Piece ?? p.Id_Piece,
-            // normaliser le nom
             nom: p.nom ?? p.Nom,
-            // injecter icon + typeNom depuis piece_type
             icon: p.icon ?? foundType?.icon ?? '',
             typeNom: p.typeNom ?? foundType?.nom ?? '',
-            // sécuriser equipements
-            equipements: p.equipements ?? p.Equipements ?? []
+            equipements: (p.equipements ?? p.Equipements ?? []).map((e: any) => ({
+              ...e,
+              etat: false // état par défaut OFF
+            }))
           };
         });
 
+        await this.loadEtatsEquipements();
         this.cd.detectChanges();
       },
-      error: (err) => {
-        console.error('Erreur getPieces:', err);
-        console.error('Message backend:', err?.error?.message);
-      }
+      error: (err) => console.error('Erreur getPieces:', err)
     });
+  }
+
+  // ✅ Lit seulement les conditions AUTO créées par Hangfire
+  async loadEtatsEquipements() {
+    for (const piece of this.pieces) {
+      for (const equip of piece.equipements) {
+        const id = equip.id ?? equip.Id_Equipement ?? equip.id_equipement;
+        try {
+          await new Promise<void>((resolve) => {
+            this.conditionService.getByEquipement(id).subscribe({
+              next: (conditions: any[]) => {
+                if (conditions && conditions.length > 0) {
+                  // ✅ Filtrer seulement source = "auto" (Hangfire)
+                  const autoConditions = conditions.filter(c => c.source === 'auto');
+
+                  if (autoConditions.length > 0) {
+                    // Trier par date et prendre la plus récente
+                    const sorted = autoConditions.sort((a, b) =>
+                      new Date(b.dateHeure).getTime() - new Date(a.dateHeure).getTime()
+                    );
+                    const derniere = sorted[0];
+                    // ✅ true = ON (bleu), false = OFF (gris)
+                    equip.etat = derniere.valeur === 'ON';
+                  } else {
+                    // Aucune condition auto → toggle gris par défaut
+                    equip.etat = false;
+                  }
+                } else {
+                  equip.etat = false;
+                }
+                resolve();
+              },
+              error: () => {
+                equip.etat = false;
+                resolve();
+              }
+            });
+          });
+        } catch {
+          equip.etat = false;
+        }
+      }
+    }
   }
 
   goToAddEquipement(pieceId: number) {
@@ -88,28 +127,16 @@ export class ClientDashb {
   goToCondition(equip: any) {
     const nom = equip.nom?.toLowerCase() || '';
     const desc = equip.description?.toLowerCase() || '';
-
     let type = 'lampe';
-
-    if (nom.includes('chauf') || desc.includes('chauf')) {
-      type = 'chauffage';
-    } else if (nom.includes('clim') || desc.includes('clim')) {
-      type = 'clime';
-    } else if (nom.includes('tv') || nom.includes('telev') || desc.includes('telev')) {
-      type = 'television';
-    } else if (nom.includes('lamp') || desc.includes('lamp')) {
-      type = 'lampe';
-    }
+    if (nom.includes('chauf') || desc.includes('chauf')) type = 'chauffage';
+    else if (nom.includes('clim') || desc.includes('clim')) type = 'clime';
+    else if (nom.includes('tv') || nom.includes('telev') || desc.includes('telev')) type = 'television';
+    else if (nom.includes('lamp') || desc.includes('lamp')) type = 'lampe';
 
     this.router.navigate(['/condition'], {
-      queryParams: {
-        id: equip.id,
-        nom: equip.nom,
-        type: type
-      }
+      queryParams: { id: equip.id, nom: equip.nom, type: type }
     });
   }
-
 
   deletePiece(id: number) {
     if (confirm("Voulez-vous vraiment supprimer cette pièce ?")) {
@@ -129,80 +156,13 @@ export class ClientDashb {
     }
   }
 
-  // si tu ne l’as pas encore, au minimum évite l'erreur dans HTML
-  toggleEquip(equip: any) {
-    // à implémenter si tu as un endpoint update etat
-    console.log('toggleEquip', equip);
-  }
-
-  
-//duplicate
-duplicatePiece(id: number) {
-  this.pieceService.duplicatePiece(id).subscribe({
-    next: () => {
-      this.loadPieces();
-      this.cd.detectChanges();
-    },
-    error: (err) => console.error('Erreur duplication:', err)
-});
-}
-
-//voice 
-async startVoiceCommand(equip: any) {
-
-  this.currentEquip = equip;
-
-  // activer animation micro
-  equip.recording = true;
-
-  this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-
-  this.recorder = new RecordRTC(this.stream, {
-    type: 'audio',
-    mimeType: 'audio/wav',
-    recorderType: StereoAudioRecorder,
-    numberOfAudioChannels: 1,
-    desiredSampRate: 16000
-  });
-
-  this.recorder.startRecording();
-  console.log("Enregistrement démarré...");
-
-  // arrêter après 4s
-  setTimeout(() => this.stopRecording(), 4000);
-}
-stopRecording() {
-
-  this.recorder.stopRecording(async () => {
-
-    const blob = this.recorder.getBlob();
-
-    // arrêter animation micro
-    if(this.currentEquip){
-      this.currentEquip.recording = false;
-    }
-
-    if(!blob || blob.size <= 44){
-      alert("Aucun son capturé !");
-      this.stream.getTracks().forEach(track => track.stop());
-      return;
-    }
-
-    this.voiceService.sendAudio(blob, this.currentEquip.id).subscribe({
-      next: (res: any) => {
-        console.log("Commande vocale:", res);
-
-        if(res.command === "ON") this.currentEquip.etat = true;
-        if(res.command === "OFF") this.currentEquip.etat = false;
-
+  duplicatePiece(id: number) {
+    this.pieceService.duplicatePiece(id).subscribe({
+      next: () => {
+        this.loadPieces();
         this.cd.detectChanges();
       },
-      error: err => console.error(err)
+      error: (err) => console.error('Erreur duplication:', err)
     });
-
-    this.stream.getTracks().forEach(track => track.stop());
-
-  });
-}
-
+  }
 }

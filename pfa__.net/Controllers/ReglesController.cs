@@ -16,7 +16,6 @@ namespace pfa__.net.Controllers
             _regleRepository = regleRepository;
         }
 
-        // GET: api/regles
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -24,7 +23,6 @@ namespace pfa__.net.Controllers
             return Ok(RegleMapper.ToDtoList(regles));
         }
 
-        // GET: api/regles/equipement/3
         [HttpGet("equipement/{idEquipement}")]
         public async Task<IActionResult> GetByEquipement(int idEquipement)
         {
@@ -32,7 +30,6 @@ namespace pfa__.net.Controllers
             return Ok(RegleMapper.ToDtoList(regles));
         }
 
-        // GET: api/regles/5
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -41,11 +38,12 @@ namespace pfa__.net.Controllers
             return Ok(RegleMapper.ToDto(regle));
         }
 
-        // POST: api/regles
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] RegleCreateDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            // ✅ Créer directement sans supprimer les anciennes
             var model = RegleMapper.ToModel(dto);
             var created = await _regleRepository.CreateAsync(model);
             var withEquipement = await _regleRepository.GetByIdAsync(created.IdRegle);
@@ -53,7 +51,6 @@ namespace pfa__.net.Controllers
                 RegleMapper.ToDto(withEquipement!));
         }
 
-        // DELETE: api/regles/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

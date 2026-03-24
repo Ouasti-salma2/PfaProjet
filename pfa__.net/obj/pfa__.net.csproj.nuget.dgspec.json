@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Elgoual Zhour\\Desktop\\pfa-repo-v2\\pfa__.net\\pfa__.net.csproj": {}
+    "C:\\ProjetPFA4\\nvProjet\\pfa__.net\\pfa__.net.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Elgoual Zhour\\Desktop\\pfa-repo-v2\\pfa__.net\\pfa__.net.csproj": {
+    "C:\\ProjetPFA4\\nvProjet\\pfa__.net\\pfa__.net.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Elgoual Zhour\\Desktop\\pfa-repo-v2\\pfa__.net\\pfa__.net.csproj",
+        "projectUniqueName": "C:\\ProjetPFA4\\nvProjet\\pfa__.net\\pfa__.net.csproj",
         "projectName": "pfa__.net",
-        "projectPath": "C:\\Users\\Elgoual Zhour\\Desktop\\pfa-repo-v2\\pfa__.net\\pfa__.net.csproj",
-        "packagesPath": "C:\\Users\\Elgoual Zhour\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Elgoual Zhour\\Desktop\\pfa-repo-v2\\pfa__.net\\obj\\",
+        "projectPath": "C:\\ProjetPFA4\\nvProjet\\pfa__.net\\pfa__.net.csproj",
+        "packagesPath": "C:\\Users\\Dell\\.nuget\\packages\\",
+        "outputPath": "C:\\ProjetPFA4\\nvProjet\\pfa__.net\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Elgoual Zhour\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Dell\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -44,12 +44,24 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
+            "Hangfire.AspNetCore": {
+              "target": "Package",
+              "version": "[1.8.23, )"
+            },
+            "Hangfire.Core": {
+              "target": "Package",
+              "version": "[1.8.23, )"
+            },
+            "Hangfire.InMemory": {
+              "target": "Package",
+              "version": "[1.0.0, )"
+            },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[9.0.10, )"
@@ -102,6 +114,24 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.13, 9.0.13]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[9.0.13, 9.0.13]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[9.0.13, 9.0.13]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[9.0.13, 9.0.13]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -110,7 +140,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

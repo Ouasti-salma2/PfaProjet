@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("pfa__.net")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cc0adb010c32926bc56c2736dc93273bf2fa6ffc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd154358dd5da20c2ba4447052ebb7e272f0ddfd")]
 [assembly: System.Reflection.AssemblyProductAttribute("pfa__.net")]
 [assembly: System.Reflection.AssemblyTitleAttribute("pfa__.net")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

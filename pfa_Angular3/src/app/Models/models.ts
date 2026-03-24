@@ -23,22 +23,20 @@ export interface Condition {
 }
 
 export interface RegleCreate {
-  dateRegle: string | null; 
+  dateRegle: string | null;
   heureDebut: string;
   heureFin: string;
   idEquipement: number;
-  jours?: string;
   chaqueJour: boolean;
 }
 
 export interface Regle {
   idRegle: number;
-  dateRegle: string | null; 
+  dateRegle: string | null;
   heureDebut: string;
   heureFin: string;
   idEquipement: number;
   nomEquipement: string;
   typeEquipement: string;
-  jours?: string;
   chaqueJour: boolean;
 }

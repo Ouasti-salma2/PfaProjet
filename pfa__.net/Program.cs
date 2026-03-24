@@ -3,9 +3,13 @@ using pfa__.net.Data;
 using pfa__.net.Helpers;
 using pfa__.net.Repositories;
 using pfa__.net.Services;
+using pfa__.net.Jobs;
+using Hangfire;
+using Hangfire.InMemory;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Connection String
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
 // DbContext
@@ -14,17 +18,28 @@ builder.Services.AddDbContext<AppDbContext>(options =>
            .EnableDetailedErrors()
            .EnableSensitiveDataLogging());
 
-// ✅ Repositories
+// ---------------- Repositories ----------------
 builder.Services.AddScoped<IPieceRepository, PieceRepository>();
 builder.Services.AddScoped<IEquipementRepository, EquipementRepository>();
-builder.Services.AddScoped<IConditionRepository, ConditionRepository>();  
-builder.Services.AddScoped<IRegleRepository, RegleRepository>();           
+builder.Services.AddScoped<IConditionRepository, ConditionRepository>();
+builder.Services.AddScoped<IRegleRepository, RegleRepository>();
+
+// ---------------- Services ----------------
 builder.Services.AddScoped<SpeechService>();
 
-// Controllers
+// ---------------- Hangfire ----------------
+builder.Services.AddHangfire(config =>
+    config.UseInMemoryStorage());
+
+builder.Services.AddHangfireServer();
+
+// Job
+builder.Services.AddScoped<RegleJob>();
+
+// ---------------- Controllers ----------------
 builder.Services.AddControllers();
 
-// CORS
+// ---------------- CORS ----------------
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
@@ -37,9 +52,28 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// ---------------- Middleware ----------------
+
 app.UseCors("AllowAngular");
+
 app.UseExceptionHandler("/error");
+
+// Hangfire Dashboard
+app.UseHangfireDashboard("/hangfire");
+
+// JWT Middleware
 app.UseMiddleware<JwtMiddleware>();
+
+// Controllers
 app.MapControllers();
+
+// ---------------- Jobs ----------------
+
+// Exécuter les règles chaque minute
+RecurringJob.AddOrUpdate<RegleJob>(
+    "verifier-regles",
+    job => job.ExecuterRegles(),
+    "* * * * *"
+);
 
 app.Run();

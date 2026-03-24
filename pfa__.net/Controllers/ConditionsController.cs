@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using pfa__.net.Repositories;
 using pfa__.net.Mapper;
 using pfa__.net.DTO;
+using pfa__.net.Models;
 
 namespace pfa__.net.Controllers
 {
@@ -10,13 +11,16 @@ namespace pfa__.net.Controllers
     public class ConditionsController : ControllerBase
     {
         private readonly IConditionRepository _conditionRepository;
+        private readonly IRegleRepository _regleRepository;
 
-        public ConditionsController(IConditionRepository conditionRepository)
+        public ConditionsController(
+            IConditionRepository conditionRepository,
+            IRegleRepository regleRepository)
         {
             _conditionRepository = conditionRepository;
+            _regleRepository = regleRepository;
         }
 
-        // GET: api/conditions
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -24,7 +28,13 @@ namespace pfa__.net.Controllers
             return Ok(ConditionMapper.ToDtoList(conditions));
         }
 
-        // GET: api/conditions/equipement/3
+        [HttpGet("regle/{idRegle}")]
+        public async Task<IActionResult> GetByRegle(int idRegle)
+        {
+            var conditions = await _conditionRepository.GetByRegleIdAsync(idRegle);
+            return Ok(ConditionMapper.ToDtoList(conditions));
+        }
+
         [HttpGet("equipement/{idEquipement}")]
         public async Task<IActionResult> GetByEquipement(int idEquipement)
         {
@@ -32,7 +42,6 @@ namespace pfa__.net.Controllers
             return Ok(ConditionMapper.ToDtoList(conditions));
         }
 
-        // GET: api/conditions/5
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -41,19 +50,41 @@ namespace pfa__.net.Controllers
             return Ok(ConditionMapper.ToDto(condition));
         }
 
-        // POST: api/conditions
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] ConditionCreateDto dto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
-            var model = ConditionMapper.ToModel(dto);
+            Console.WriteLine($"DTO reçu: IdEquipement={dto.IdEquipement}, Valeur={dto.Valeur}");
+
+            if (!ModelState.IsValid)
+            {
+                foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+                    Console.WriteLine($"Erreur validation: {error.ErrorMessage}");
+                return BadRequest(ModelState);
+            }
+
+            // ✅ Prendre la règle la plus récente de l'équipement
+            var regles = await _regleRepository.GetByEquipementIdAsync(dto.IdEquipement);
+            var regleActive = regles
+                .OrderByDescending(r => r.IdRegle)
+                .FirstOrDefault();
+
+            if (regleActive == null)
+                return BadRequest(new { message = "Aucune règle trouvée pour cet équipement" });
+
+            var model = new ConditionHistorique
+            {
+                IdRegle   = regleActive.IdRegle,
+                Valeur    = dto.Valeur,
+                DateHeure = DateTime.Now,
+                Source    = "manuel"
+            };
+
             var created = await _conditionRepository.CreateAsync(model);
-            var withEquipement = await _conditionRepository.GetByIdAsync(created.Id);
+            var withRegle = await _conditionRepository.GetByIdAsync(created.Id);
             return CreatedAtAction(nameof(GetById), new { id = created.Id },
-                ConditionMapper.ToDto(withEquipement!));
+                ConditionMapper.ToDto(withRegle!));
         }
 
-        // DELETE: api/conditions/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {

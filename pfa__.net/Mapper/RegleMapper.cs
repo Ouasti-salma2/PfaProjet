@@ -24,7 +24,7 @@ namespace pfa__.net.Mapper
         {
             return new Regle
             {
-                DateRegle    = dto.ChaqueJour ? null : dto.DateRegle, // ✅ null si ChaqueJour
+                DateRegle    = dto.ChaqueJour ? null : dto.DateRegle,
                 HeureDebut   = dto.HeureDebut,
                 HeureFin     = dto.HeureFin,
                 IdEquipement = dto.IdEquipement,

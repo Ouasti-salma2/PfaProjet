@@ -13,6 +13,7 @@ import { Regle } from '../../Models/models';
   styleUrls: ['./regle-form.component.css']
 })
 export class RegleFormComponent implements OnInit, OnDestroy {
+
   idEquipement = 0;
   nomEquipement = '';
   typeEquipement = '';
@@ -20,7 +21,6 @@ export class RegleFormComponent implements OnInit, OnDestroy {
   dateRegle: string | null = new Date().toISOString().split('T')[0];
   heureDebut = '08:00';
   heureFin = '22:00';
-
   chaqueJour = false;
 
   regles: Regle[] = [];
@@ -43,22 +43,14 @@ export class RegleFormComponent implements OnInit, OnDestroy {
     this.route.queryParams.subscribe(params => {
       const rawId = String(params['id'] ?? '').replace(/\D.*/, '');
       this.idEquipement = parseInt(rawId, 10);
-
-      console.log('Params reçus:', params);
-      console.log('ID nettoyé:', this.idEquipement);
-
-      if (!this.idEquipement || isNaN(this.idEquipement) || this.idEquipement <= 0) {
-        console.error('ID équipement invalide !');
-        this.error = 'Équipement introuvable, redirection...';
-        setTimeout(() => this.router.navigate(['/dashboard']), 2000);
+      if (!this.idEquipement || isNaN(this.idEquipement)) {
+        this.error = 'Équipement introuvable';
         return;
       }
-
       this.nomEquipement = params['nom'] || '';
       this.typeEquipement = params['type'] || '';
       this.loadRegles();
     });
-
     this.startClock();
   }
 
@@ -82,11 +74,11 @@ export class RegleFormComponent implements OnInit, OnDestroy {
   }
 
   loadRegles(): void {
-    if (!this.idEquipement || this.idEquipement <= 0) return;
+    if (!this.idEquipement) return;
     this.loadingRegles = true;
     this.regleService.getByEquipement(this.idEquipement).subscribe({
       next: (data) => { this.regles = data; this.loadingRegles = false; },
-      error: (err) => { console.error('Erreur chargement règles:', err); this.loadingRegles = false; }
+      error: ()     => { this.loadingRegles = false; }
     });
   }
 
@@ -101,9 +93,6 @@ export class RegleFormComponent implements OnInit, OnDestroy {
     if (!this.chaqueJour && !this.dateRegle) {
       this.error = 'Veuillez sélectionner une date'; return;
     }
-    if (!this.idEquipement || this.idEquipement <= 0) {
-      this.error = 'Équipement invalide'; return;
-    }
     if (this.heureDebut >= this.heureFin) {
       this.error = 'L\'heure de fin doit être après l\'heure de début'; return;
     }
@@ -112,29 +101,21 @@ export class RegleFormComponent implements OnInit, OnDestroy {
     this.success = '';
     this.error   = '';
 
-    const payload = {
-      dateRegle:    this.chaqueJour ? null : this.dateRegle, // ✅ null au lieu de 'chaque_jour'
+    this.regleService.create({
+      dateRegle:    this.chaqueJour ? null : this.dateRegle,
       heureDebut:   this.heureDebut,
       heureFin:     this.heureFin,
       idEquipement: this.idEquipement,
       chaqueJour:   this.chaqueJour
-    };
-
-    console.log('Payload envoyé à l\'API:', payload);
-
-    this.regleService.create(payload).subscribe({
-      next: (regle) => {
-        console.log('Règle créée:', regle);
-        this.success = this.chaqueJour
-          ? `✅ Règle répétée chaque jour de ${this.heureDebut} à ${this.heureFin} !`
-          : `✅ Règle planifiée le ${this.dateRegle} de ${this.heureDebut} à ${this.heureFin} !`;
+    }).subscribe({
+      next: () => {
+        this.success = `✅ Règle créée : 🟢 ${this.heureDebut} → 🔴 ${this.heureFin}`;
         this.loading = false;
         this.chaqueJour = false;
         this.dateRegle = new Date().toISOString().split('T')[0];
         this.loadRegles();
       },
-      error: (err) => {
-        console.error('Erreur création règle:', err);
+      error: () => {
         this.error = 'Erreur lors de la création de la règle';
         this.loading = false;
       }
@@ -142,7 +123,6 @@ export class RegleFormComponent implements OnInit, OnDestroy {
   }
 
   deleteRegle(id: number): void {
-    if (!confirm('Supprimer cette règle ?')) return;
     this.regleService.delete(id).subscribe({
       next:  () => { this.regles = this.regles.filter(r => r.idRegle !== id); },
       error: () => { this.error = 'Erreur lors de la suppression'; }

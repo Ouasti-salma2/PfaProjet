@@ -11,9 +11,15 @@
       <div class="piece-actions">
         <button class="menu-btn" (click)="piece.showMenu = !piece.showMenu">⋮</button>
         <div class="menu-dropdown" *ngIf="piece.showMenu">
-          <button (click)="goToAddEquipement(piece.id); piece.showMenu=false">➕ Ajouter Équipement</button>
-          <button (click)="duplicatePiece(piece.id); piece.showMenu=false">📋 Dupliquer Pièce</button>
-          <button class="btn-delete" (click)="deletePiece(piece.id); piece.showMenu=false">🗑️ Supprimer Pièce</button>
+          <button (click)="goToAddEquipement(piece.id); piece.showMenu=false">
+            ➕ Ajouter Équipement
+          </button>
+          <button (click)="duplicatePiece(piece.id); piece.showMenu=false">
+            📋 Dupliquer Pièce
+          </button>
+          <button class="btn-delete" (click)="deletePiece(piece.id); piece.showMenu=false">
+            🗑️ Supprimer Pièce
+          </button>
         </div>
       </div>
     </div>
@@ -28,28 +34,12 @@
           {{ equip.nom || equip.typeNom || equip.TypeNom }}
         </span>
         <div class="equip-actions">
+
+          <!-- ✅ Toggle lecture seulement — change seulement quand Hangfire exécute -->
           <label class="switch">
-            <input type="checkbox" [(ngModel)]="equip.etat" (change)="toggleEquip(equip)">
+            <input type="checkbox" [checked]="equip.etat" disabled>
             <span class="slider round"></span>
           </label>
-
-          <button 
-            class="voice-btn"
-            [class.recording]="equip.recording"
-            (click)="startVoiceCommand(equip)"
-            title="Commande vocale">
-
-            🎤
-
-            <div class="voice-wave">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-
-          </button>
 
           <button class="config-btn" (click)="goToCondition(equip)" title="Configurer">⚡</button>
           <button class="delete-btn" (click)="deleteEquip(equip.id)">🗑️</button>

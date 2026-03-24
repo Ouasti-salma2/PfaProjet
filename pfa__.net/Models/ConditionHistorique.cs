@@ -10,8 +10,8 @@ namespace pfa__.net.Models
         [Column("id")]
         public int Id { get; set; }
 
-        [Column("id_equipement")]
-        public int IdEquipement { get; set; }
+        [Column("id_regle")]
+        public int IdRegle { get; set; }
 
         [Column("valeur")]
         public string Valeur { get; set; } = string.Empty;
@@ -19,7 +19,10 @@ namespace pfa__.net.Models
         [Column("date_heure")]
         public DateTime DateHeure { get; set; }
 
-        [ForeignKey("IdEquipement")]
-        public Equipement Equipement { get; set; }
+        [Column("source")]
+        public string Source { get; set; } = "auto";
+
+        [ForeignKey("IdRegle")]
+        public Regle Regle { get; set; }
     }
 }

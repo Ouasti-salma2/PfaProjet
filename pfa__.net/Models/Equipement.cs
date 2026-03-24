@@ -1,6 +1,4 @@
-﻿using pfa__.net.Models;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace pfa__.net.Models
@@ -21,17 +19,17 @@ namespace pfa__.net.Models
         [MaxLength(50)]
         public string Etat { get; set; }
 
-
         public int Id_Piece { get; set; }
 
         [ForeignKey("Id_Piece")]
         public Piece Piece { get; set; }
+
         [Column("type_id")]
         public int type_id { get; set; }
 
         public EquipementType EquipementType { get; set; }
-    public ICollection<Regle> Regles { get; set; } = new List<Regle>();
-        public ICollection<ConditionHistorique> ConditionHistoriques { get; set; } = new List<ConditionHistorique>();
 
+        public ICollection<Regle> Regles { get; set; } = new List<Regle>();
+        // ✅ Supprimé ConditionHistoriques — relation via Regle
     }
 }

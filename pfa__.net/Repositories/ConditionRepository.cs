@@ -16,16 +16,26 @@ namespace pfa__.net.Repositories
         public async Task<List<ConditionHistorique>> GetAllAsync()
         {
             return await _context.ConditionHistoriques
-                .Include(c => c.Equipement)
+                .Include(c => c.Regle)
                 .OrderByDescending(c => c.DateHeure)
                 .ToListAsync();
         }
 
+        public async Task<List<ConditionHistorique>> GetByRegleIdAsync(int idRegle)
+        {
+            return await _context.ConditionHistoriques
+                .Include(c => c.Regle)
+                .Where(c => c.IdRegle == idRegle)
+                .OrderByDescending(c => c.DateHeure)
+                .ToListAsync();
+        }
+
+        // ✅ MÉTHODE MANQUANTE
         public async Task<List<ConditionHistorique>> GetByEquipementIdAsync(int idEquipement)
         {
             return await _context.ConditionHistoriques
-                .Include(c => c.Equipement)
-                .Where(c => c.IdEquipement == idEquipement)
+                .Include(c => c.Regle)
+                .Where(c => c.Regle.IdEquipement == idEquipement)
                 .OrderByDescending(c => c.DateHeure)
                 .ToListAsync();
         }
@@ -33,7 +43,7 @@ namespace pfa__.net.Repositories
         public async Task<ConditionHistorique?> GetByIdAsync(int id)
         {
             return await _context.ConditionHistoriques
-                .Include(c => c.Equipement)
+                .Include(c => c.Regle)
                 .FirstOrDefaultAsync(c => c.Id == id);
         }
 

@@ -14,10 +14,10 @@ namespace pfa__.net.Models
         public DateTime? DateRegle { get; set; }
 
         [Column("heureDebut")]
-        public string HeureDebut { get; set; } = string.Empty;
+        public string HeureDebut { get; set; } = "00:00:00";  // ✅ string au lieu de TimeSpan
 
         [Column("heureFin")]
-        public string HeureFin { get; set; } = string.Empty;
+        public string HeureFin { get; set; } = "00:00:00";    // ✅ string au lieu de TimeSpan
 
         [Column("id_equipement")]
         public int IdEquipement { get; set; }
@@ -27,5 +27,8 @@ namespace pfa__.net.Models
 
         [ForeignKey("IdEquipement")]
         public Equipement Equipement { get; set; }
+
+        public ICollection<ConditionHistorique> ConditionHistoriques { get; set; }
+            = new List<ConditionHistorique>();
     }
 }

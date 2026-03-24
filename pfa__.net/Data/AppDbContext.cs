@@ -7,13 +7,10 @@ namespace pfa__.net.Data
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-        // DbSets de ta copine
         public DbSet<Piece> Pieces { get; set; }
         public DbSet<PieceType> PieceTypes { get; set; }
         public DbSet<Equipement> Equipements { get; set; }
         public DbSet<EquipementType> EquipementTypes { get; set; }
-
-        // DbSets de toi
         public DbSet<Regle> Regles { get; set; }
         public DbSet<ConditionHistorique> ConditionHistoriques { get; set; }
 
@@ -21,15 +18,24 @@ namespace pfa__.net.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // --- PieceType ---
             modelBuilder.Entity<PieceType>()
                 .HasKey(pt => pt.id_type);
 
-            // --- EquipementType ---
             modelBuilder.Entity<EquipementType>()
                 .HasKey(et => et.id_type);
 
-            // --- Piece -> PieceType ---
+            modelBuilder.Entity<Piece>()
+                .HasKey(p => p.Id_Piece);
+            modelBuilder.Entity<Piece>()
+                .Property(p => p.Id_Piece)
+                .ValueGeneratedOnAdd();
+
+            modelBuilder.Entity<Equipement>()
+                .HasKey(e => e.Id_Equipement);
+            modelBuilder.Entity<Equipement>()
+                .Property(e => e.Id_Equipement)
+                .ValueGeneratedOnAdd();
+
             modelBuilder.Entity<Piece>()
                 .HasOne(p => p.PieceType)
                 .WithMany(t => t.Pieces)
@@ -37,7 +43,6 @@ namespace pfa__.net.Data
                 .HasPrincipalKey(pt => pt.id_type)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // --- Equipement -> EquipementType ---
             modelBuilder.Entity<Equipement>()
                 .HasOne(e => e.EquipementType)
                 .WithMany()
@@ -45,7 +50,6 @@ namespace pfa__.net.Data
                 .HasPrincipalKey(et => et.id_type)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // --- Piece -> Equipements ---
             modelBuilder.Entity<Piece>()
                 .HasMany(p => p.Equipements)
                 .WithOne(e => e.Piece)
@@ -57,15 +61,18 @@ namespace pfa__.net.Data
             {
                 entity.ToTable("regle");
                 entity.HasKey(r => r.IdRegle);
-                entity.Property(r => r.IdRegle).HasColumnName("id_regle");
-                entity.Property(r => r.DateRegle).HasColumnName("dateRegle");
-                entity.Property(r => r.ChaqueJour).HasColumnName("chaque_jour");
-                entity.Property(r => r.IdEquipement).HasColumnName("id_equipement");
-
+                entity.Property(r => r.IdRegle)
+                      .HasColumnName("id_regle")
+                      .ValueGeneratedOnAdd();
+                entity.Property(r => r.DateRegle)
+                      .HasColumnName("dateRegle");
+                entity.Property(r => r.ChaqueJour)
+                      .HasColumnName("chaque_jour");
+                entity.Property(r => r.IdEquipement)
+                      .HasColumnName("id_equipement");
                 entity.Property(r => r.HeureDebut)
                       .HasColumnName("heureDebut")
                       .HasColumnType("varchar(10)");
-
                 entity.Property(r => r.HeureFin)
                       .HasColumnName("heureFin")
                       .HasColumnType("varchar(10)");
@@ -81,14 +88,23 @@ namespace pfa__.net.Data
             {
                 entity.ToTable("condition_historique");
                 entity.HasKey(c => c.Id);
-                entity.Property(c => c.Id).HasColumnName("id");
-                entity.Property(c => c.IdEquipement).HasColumnName("id_equipement");
-                entity.Property(c => c.Valeur).HasColumnName("valeur");
-                entity.Property(c => c.DateHeure).HasColumnName("date_heure");
+                entity.Property(c => c.Id)
+                      .HasColumnName("id")
+                      .ValueGeneratedOnAdd();
+                entity.Property(c => c.IdRegle)
+                      .HasColumnName("id_regle");
+                entity.Property(c => c.Valeur)
+                      .HasColumnName("valeur");
+                entity.Property(c => c.DateHeure)
+                      .HasColumnName("date_heure");
+                entity.Property(c => c.Source)
+                      .HasColumnName("source")
+                      .HasDefaultValue("auto");
 
-                entity.HasOne(c => c.Equipement)
-                      .WithMany(e => e.ConditionHistoriques)
-                      .HasForeignKey(c => c.IdEquipement);
+                entity.HasOne(c => c.Regle)
+                      .WithMany(r => r.ConditionHistoriques)
+                      .HasForeignKey(c => c.IdRegle)
+                      .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }
